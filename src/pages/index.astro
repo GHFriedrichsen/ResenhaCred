@@ -1,0 +1,244 @@
+---
+/**
+ * 1ª página: "Bem-vindo ao ResenhaCred". Depois de alguns segundos
+ * ela passa sozinha para a página inicial.
+ */
+import Base from '../layouts/Base.astro';
+import Vaca from '../components/Vaca.astro';
+import Icone from '../components/Icone.astro';
+
+const letras = 'ResenhaCred'.split('');
+---
+
+<Base title="Bem-vindo">
+  <main class="abertura" data-abertura="/inicio" data-espera="4200">
+    <div class="centro">
+      <div class="ondas" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="selo">
+        <Vaca size={112} viva title="Vaquinha da ResenhaCred" />
+      </div>
+
+      <p class="bem-vindo entra" style="--delay:500ms">Bem-vindo ao</p>
+
+      <h1 aria-label="ResenhaCred">
+        {
+          letras.map((letra, i) => (
+            <span class:list={['letra', { cred: i >= 7 }]} style={`--i:${i}`} aria-hidden="true">
+              {letra}
+            </span>
+          ))
+        }
+      </h1>
+
+      <p class="slogan entra" style="--delay:1300ms">Cooperativa de crédito rural especializada no setor leiteiro</p>
+
+      <div class="carregando entra" style="--delay:1450ms" role="progressbar" aria-label="Carregando o site">
+        <span></span>
+      </div>
+
+      <a href="/inicio" class="pular entra" style="--delay:1550ms">Entrar agora <Icone nome="seta" size={16} /></a>
+    </div>
+
+    <svg class="leite" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M0,120 C180,60 300,170 480,120 C660,70 760,180 960,130 C1140,85 1280,150 1440,110 L1440,220 L0,220 Z"
+        fill="#f8f6f1"></path>
+    </svg>
+  </main>
+</Base>
+
+<style>
+  .abertura {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--claro);
+    text-align: center;
+    background: linear-gradient(180deg, var(--verde-900), var(--verde-950));
+  }
+
+  .centro {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    padding: 32px 24px 128px;
+  }
+
+  .ondas {
+    position: absolute;
+    left: 50%;
+    top: 112px;
+    width: 0;
+    height: 0;
+  }
+
+  .ondas span {
+    position: absolute;
+    left: -80px;
+    top: -80px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(149, 208, 95, 0.5);
+    opacity: 0;
+    animation: onda 3.6s var(--curva) 600ms infinite;
+  }
+
+  .ondas span:nth-child(2) {
+    animation-delay: 1.8s;
+  }
+
+  .ondas span:nth-child(3) {
+    animation-delay: 3s;
+  }
+
+  @keyframes onda {
+    0% {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+
+  .selo {
+    position: relative;
+    animation: surgir 900ms var(--mola) both;
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 32px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+  }
+
+  .bem-vindo {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--claro-suave);
+  }
+
+  /* o nome aparece no wordmark do cartão de visita */
+  h1 {
+    display: flex;
+    margin: 0 0 12px;
+    font-family: var(--fonte-marca);
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .cred {
+    color: var(--lima);
+  }
+
+  .letra {
+    display: inline-block;
+    animation: letra 700ms var(--curva) both;
+    animation-delay: calc(650ms + var(--i) * 50ms);
+  }
+
+  @keyframes letra {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(40%);
+    }
+    to {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: scale(0.5) rotate(-15deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .slogan {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--claro-suave);
+  }
+
+  .carregando {
+    width: min(240px, 70vw);
+    height: 4px;
+    margin-top: 40px;
+    border-radius: 2px;
+    background: var(--linha-clara);
+    overflow: hidden;
+  }
+
+  .carregando span {
+    display: block;
+    height: 100%;
+    background: var(--lima);
+    transform-origin: left;
+    animation: encher 4.2s linear both;
+  }
+
+  @keyframes encher {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .pular {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--claro-suave);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color var(--rapido) var(--curva);
+  }
+
+  .pular:hover {
+    color: var(--claro);
+  }
+
+  .leite {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    z-index: 1;
+    animation: subir-leite 1.4s var(--curva) 200ms both;
+  }
+
+  @keyframes subir-leite {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>

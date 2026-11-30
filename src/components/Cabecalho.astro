@@ -1,0 +1,87 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header class="cabecalho" data-cabecalho>
+  <div class="container barra">
+    <Logo />
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre nós</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="/entrar" class="entrar">Entrar</a>
+  </div>
+</header>
+
+<style>
+  .cabecalho {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--medio) var(--curva),
+      border-color var(--medio) var(--curva);
+  }
+
+  .cabecalho:global(.rolou) {
+    background: rgba(6, 42, 18, 0.96);
+    border-bottom-color: var(--linha-clara);
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 72px;
+  }
+
+  nav {
+    display: flex;
+    gap: 32px;
+  }
+
+  nav a,
+  .entrar {
+    color: var(--claro-suave);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    transition: color var(--rapido) var(--curva);
+  }
+
+  nav a:hover {
+    color: var(--claro);
+  }
+
+  .entrar {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(244, 242, 236, 0.28);
+    color: var(--claro);
+    transition:
+      background-color var(--rapido) var(--curva),
+      border-color var(--rapido) var(--curva);
+  }
+
+  .entrar:hover {
+    background: rgba(244, 242, 236, 0.08);
+    border-color: rgba(244, 242, 236, 0.44);
+  }
+
+  @media (max-width: 860px) {
+    nav {
+      display: none;
+    }
+
+    .barra {
+      height: 64px;
+    }
+  }
+</style>

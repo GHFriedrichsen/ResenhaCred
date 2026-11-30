@@ -1,0 +1,150 @@
+---
+/**
+ * Vaquinha da ResenhaCred, usada como ícone no site.
+ * `viva` liga as animações (piscar e mexer as orelhas).
+ */
+interface Props {
+  size?: number | string;
+  class?: string;
+  viva?: boolean;
+  title?: string;
+}
+
+const { size = 48, class: className, viva = false, title } = Astro.props;
+const uid = 'vaca-' + Math.random().toString(36).slice(2, 9);
+---
+
+<svg
+  class:list={['vaca', className, { viva }]}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+>
+  <defs>
+    <clipPath id={uid}>
+      <rect x="15" y="12" width="34" height="38" rx="15"></rect>
+    </clipPath>
+  </defs>
+
+  <!-- chifres -->
+  <g fill="#efe3c8" stroke="#0b3d1b" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M21 15 C17 12 14 8 14 4 C18 6 22 9 25 13 Z"></path>
+    <path d="M43 15 C47 12 50 8 50 4 C46 6 42 9 39 13 Z"></path>
+  </g>
+
+  <!-- orelhas -->
+  <g class="orelha orelha-e">
+    <ellipse cx="10" cy="25" rx="9" ry="4.6" transform="rotate(-18 10 25)" fill="#0b3d1b"></ellipse>
+    <ellipse cx="10.5" cy="25" rx="5.5" ry="2.2" transform="rotate(-18 10.5 25)" fill="#f6c6d0"></ellipse>
+  </g>
+  <g class="orelha orelha-d">
+    <ellipse cx="54" cy="25" rx="9" ry="4.6" transform="rotate(18 54 25)" fill="#0b3d1b"></ellipse>
+    <ellipse cx="53.5" cy="25" rx="5.5" ry="2.2" transform="rotate(18 53.5 25)" fill="#f6c6d0"></ellipse>
+  </g>
+
+  <!-- cabeça -->
+  <rect x="15" y="12" width="34" height="38" rx="15" fill="#fff" stroke="#0b3d1b" stroke-width="2.2"></rect>
+
+  <!-- manchas -->
+  <g clip-path={`url(#${uid})`} fill="#0b3d1b">
+    <path d="M13 17 C20 15 27 20 25 27 C24 33 18 34 13 31 Z"></path>
+    <path d="M51 33 C45 33 40 37 42 42 C44 46 48 46 51 44 Z"></path>
+  </g>
+
+  <!-- topete -->
+  <path d="M27.5 13.5 C28 9 32 8.5 33 11.5 C34 8.5 38 9.5 37 13.5 Z" fill="#0b3d1b"></path>
+
+  <!-- olhos -->
+  <g class="olhos">
+    <circle cx="25" cy="31" r="3.1" fill="#0b3d1b"></circle>
+    <circle cx="39" cy="31" r="3.1" fill="#0b3d1b"></circle>
+    <circle cx="26" cy="30" r="1" fill="#fff"></circle>
+    <circle cx="40" cy="30" r="1" fill="#fff"></circle>
+  </g>
+
+  <!-- focinho -->
+  <ellipse cx="32" cy="47" rx="15" ry="9.5" fill="#f6c6d0" stroke="#0b3d1b" stroke-width="2.2"></ellipse>
+  <ellipse cx="27" cy="47" rx="2" ry="3" fill="#c9788a"></ellipse>
+  <ellipse cx="37" cy="47" rx="2" ry="3" fill="#c9788a"></ellipse>
+</svg>
+
+<style>
+  .vaca {
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .orelha,
+  .olhos {
+    transform-box: fill-box;
+  }
+
+  .orelha-e {
+    transform-origin: right center;
+  }
+
+  .orelha-d {
+    transform-origin: left center;
+  }
+
+  .olhos {
+    transform-origin: center;
+  }
+
+  .viva .olhos {
+    animation: piscar 4.5s infinite;
+  }
+
+  .viva .orelha-e {
+    animation: orelha-e 3.2s ease-in-out infinite;
+  }
+
+  .viva .orelha-d {
+    animation: orelha-d 3.2s ease-in-out infinite 0.4s;
+  }
+
+  @keyframes piscar {
+    0%,
+    90%,
+    100% {
+      transform: scaleY(1);
+    }
+    93% {
+      transform: scaleY(0.1);
+    }
+    96% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes orelha-e {
+    0%,
+    70%,
+    100% {
+      transform: rotate(0);
+    }
+    78% {
+      transform: rotate(14deg);
+    }
+    86% {
+      transform: rotate(-6deg);
+    }
+  }
+
+  @keyframes orelha-d {
+    0%,
+    70%,
+    100% {
+      transform: rotate(0);
+    }
+    78% {
+      transform: rotate(-14deg);
+    }
+    86% {
+      transform: rotate(6deg);
+    }
+  }
+</style>

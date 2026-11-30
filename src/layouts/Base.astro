@@ -1,0 +1,44 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'ResenhaCred: cooperativa de crédito rural especializada no setor leiteiro. Crédito, apoio e parceria para o produtor rural.',
+} = Astro.props;
+
+const tituloCompleto = title ? `${title} | ResenhaCred` : 'ResenhaCred | Cooperativa de Crédito Rural';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b3d1b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Poppins:ital,wght@1,800&display=swap"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <script is:inline data-astro-rerun>
+      document.documentElement.classList.add('js');
+    </script>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

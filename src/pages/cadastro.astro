@@ -1,0 +1,120 @@
+---
+import Fluxo from '../layouts/Fluxo.astro';
+import Icone from '../components/Icone.astro';
+
+const ramos = [
+  'Pecuária leiteira',
+  'Pecuária de corte',
+  'Agricultura',
+  'Avicultura',
+  'Suinocultura',
+  'Hortifruti',
+  'Outro',
+];
+---
+
+<Fluxo title="Fazer cadastro" passo={1}>
+  <h1 class="painel-titulo">Faça seu cadastro</h1>
+  <p class="painel-sub">Leva só um minutinho. Depois é só contar o seu objetivo.</p>
+
+  <form class="formulario" data-proximo="/objetivo">
+    <div class="campo inteiro">
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" placeholder="João da Silva" required />
+    </div>
+
+    <div class="campo">
+      <label for="cpf">CPF</label>
+      <input
+        id="cpf"
+        name="cpf"
+        type="text"
+        inputmode="numeric"
+        placeholder="000.000.000-00"
+        data-mascara="cpf"
+        pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+        title="Digite os 11 números do CPF"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="cep">CEP</label>
+      <input
+        id="cep"
+        name="cep"
+        type="text"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        placeholder="00000-000"
+        data-mascara="cep"
+        pattern="\d{5}-\d{3}"
+        title="Digite os 8 números do CEP"
+        required
+      />
+    </div>
+
+    <div class="campo inteiro">
+      <label for="ramo">Ramo em que atua</label>
+      <select id="ramo" name="ramo" required>
+        <option value="" disabled selected>Escolha uma opção</option>
+        {ramos.map((r) => <option>{r}</option>)}
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="telefone">Telefone (WhatsApp)</label>
+      <input
+        id="telefone"
+        name="telefone"
+        type="tel"
+        autocomplete="tel"
+        placeholder="(44) 9 0000-0000"
+        data-mascara="telefone"
+        pattern="\(\d{2}\) \d{4,5}-\d{4}"
+        title="Digite o DDD e o número"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="email">Gmail</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@gmail.com" required />
+    </div>
+
+    <div class="campo">
+      <label for="novo-login">Login</label>
+      <input
+        id="novo-login"
+        name="login"
+        type="text"
+        autocomplete="username"
+        placeholder="Crie um login"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="nova-senha">Senha</label>
+      <div class="com-botao">
+        <input
+          id="nova-senha"
+          name="senha"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Mínimo 6 caracteres"
+          minlength="6"
+          required
+        />
+        <button type="button" data-ver-senha="nova-senha" aria-pressed="false">Mostrar</button>
+      </div>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn btn-escuro">
+        Continuar <Icone nome="seta" size={18} class="seta" />
+      </button>
+      <p class="troca">Já tem cadastro? <a href="/entrar">Entrar</a></p>
+    </div>
+  </form>
+</Fluxo>

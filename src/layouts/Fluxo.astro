@@ -1,0 +1,212 @@
+---
+/**
+ * Layout das telas do passo a passo: acesso → objetivo → pronto.
+ */
+import Base from './Base.astro';
+import Logo from '../components/Logo.astro';
+import Icone from '../components/Icone.astro';
+
+interface Props {
+  title: string;
+  passo: 1 | 2 | 3;
+}
+
+const { title, passo } = Astro.props;
+const passos = ['Acesso', 'Objetivo', 'Pronto'];
+---
+
+<Base title={title}>
+  <div class="fluxo">
+    <header class="topo container">
+      <Logo />
+      <a href="/inicio" class="voltar"><Icone nome="voltar" size={16} /> Voltar ao site</a>
+    </header>
+
+    <main class="container conteudo">
+      <ol class="passos" aria-label="Etapas">
+        {
+          passos.map((nome, i) => (
+            <li
+              class:list={{ feito: i + 1 < passo, atual: i + 1 === passo }}
+              aria-current={i + 1 === passo ? 'step' : undefined}
+            >
+              {i > 0 && (
+                <svg class="ligacao" viewBox="0 0 40 12" aria-hidden="true">
+                  <path d="M2 8 C 12 2, 26 2, 38 6" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              )}
+              <span class="bola">{i + 1 < passo ? <Icone nome="check" size={14} /> : i + 1}</span>
+              <span class="rotulo">{nome}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <section class="painel" transition:name="painel">
+        <slot />
+      </section>
+    </main>
+
+    <p class="aviso container">
+      Site fictício para trabalho escolar: nada do que você digitar é enviado ou salvo.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .fluxo {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--verde-900), var(--verde-950));
+  }
+
+  .topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--claro-suave);
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: color var(--rapido) var(--curva);
+  }
+
+  .voltar:hover {
+    color: var(--claro);
+  }
+
+  .conteudo {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 32px;
+    padding: 24px 0 40px;
+  }
+
+  .passos {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .passos li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--claro-mudo);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+
+  /* assinatura: a curva de pasto liga as etapas */
+  .ligacao {
+    width: 40px;
+    height: 12px;
+    margin-right: 4px;
+    color: var(--linha-clara);
+  }
+
+  .feito .ligacao,
+  .atual .ligacao {
+    color: var(--lima);
+  }
+
+  .feito .ligacao path,
+  .atual .ligacao path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: desenhar 700ms var(--curva) 300ms forwards;
+  }
+
+  .bola {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .passos .feito,
+  .passos .atual {
+    color: var(--claro);
+  }
+
+  .feito .bola {
+    background: var(--lima);
+    border-color: var(--lima);
+    color: var(--verde-950);
+  }
+
+  .atual .bola {
+    border-color: var(--lima);
+    color: var(--lima);
+    animation: chamar 2.4s var(--curva) 900ms infinite;
+  }
+
+  @keyframes chamar {
+    0% {
+      box-shadow: 0 0 0 0 rgba(125, 194, 66, 0.45);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 8px rgba(125, 194, 66, 0);
+    }
+  }
+
+  .painel {
+    width: min(600px, 100%);
+    background: var(--cartao);
+    border-radius: var(--raio-painel);
+    padding: 40px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    animation: painel-entra 600ms var(--curva) both;
+  }
+
+  @keyframes painel-entra {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .aviso {
+    text-align: center;
+    color: var(--claro-mudo);
+    font-size: 0.8125rem;
+    padding-bottom: 24px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 520px) {
+    .rotulo {
+      display: none;
+    }
+
+    .topo {
+      height: 64px;
+    }
+
+    .painel {
+      padding: 28px 20px;
+    }
+  }
+</style>

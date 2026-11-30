@@ -1,0 +1,190 @@
+---
+import Fluxo from '../layouts/Fluxo.astro';
+import Icone from '../components/Icone.astro';
+
+const opcoes = [
+  {
+    valor: 'Financiamento',
+    texto: 'Máquinas, ordenhadeira, resfriador, galpão ou melhorias na propriedade.',
+    icone: 'trator' as const,
+  },
+  {
+    valor: 'Crédito',
+    texto: 'Dinheiro para custeio da produção, ração, sementes ou capital de giro.',
+    icone: 'moeda' as const,
+  },
+  { valor: 'Outro', texto: 'Conta pra gente o que você precisa.', icone: 'conversa' as const },
+];
+---
+
+<Fluxo title="Seu objetivo" passo={2}>
+  <h1 class="painel-titulo">Qual o seu objetivo?</h1>
+  <p class="painel-sub">Escolha a opção que mais combina com o que você precisa agora.</p>
+
+  <form class="formulario" data-proximo="/obrigado">
+    <fieldset class="opcoes inteiro">
+      <legend class="sr-only">Objetivo</legend>
+      {
+        opcoes.map((o, i) => (
+          <label class="opcao" style={`--delay:${200 + i * 80}ms`}>
+            <input type="radio" name="objetivo" value={o.valor} required />
+            <span class="opcao-icone">
+              <Icone nome={o.icone} />
+            </span>
+            <span class="opcao-texto">
+              <strong>{o.valor}</strong>
+              <span>{o.texto}</span>
+            </span>
+            <span class="marca" aria-hidden="true">
+              <Icone nome="check" size={14} />
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <div class="campo inteiro outro">
+      <label for="detalhe">O que você precisa?</label>
+      <textarea id="detalhe" name="detalhe" rows="3" placeholder="Ex.: seguro para o rebanho, renegociar uma dívida"></textarea>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn btn-escuro">
+        Enviar <Icone nome="seta" size={18} class="seta" />
+      </button>
+    </div>
+  </form>
+</Fluxo>
+
+<style>
+  .opcoes {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    animation: subir 500ms var(--curva) both;
+    animation-delay: var(--delay);
+    transition:
+      border-color var(--rapido) var(--curva),
+      background-color var(--rapido) var(--curva),
+      transform var(--rapido) var(--curva);
+  }
+
+  .opcao:active {
+    transform: scale(0.99);
+  }
+
+  .opcao:hover {
+    border-color: rgba(21, 37, 26, 0.32);
+  }
+
+  .opcao input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .opcao:has(input:focus-visible) {
+    outline: 2px solid var(--verde-700);
+    outline-offset: 2px;
+  }
+
+  .opcao:has(input:checked) {
+    border-color: var(--verde-700);
+    background: #f4f7ef;
+  }
+
+  .opcao-icone {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: var(--elevado);
+    color: var(--verde-700);
+  }
+
+  .opcao-texto {
+    display: grid;
+    gap: 2px;
+    line-height: 1.4;
+  }
+
+  .opcao-texto strong {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--texto);
+  }
+
+  .opcao-texto span {
+    font-size: 0.9375rem;
+    color: var(--texto-suave);
+  }
+
+  .marca {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--linha-forte);
+    color: transparent;
+    transition:
+      background-color var(--rapido) var(--curva),
+      border-color var(--rapido) var(--curva),
+      color var(--rapido) var(--curva);
+  }
+
+  .opcao:has(input:checked) .marca {
+    background: var(--verde-700);
+    border-color: var(--verde-700);
+    color: #fff;
+    animation: estalar 400ms var(--mola);
+  }
+
+  .opcao:has(input:checked) .opcao-icone {
+    background: var(--lima);
+    color: var(--verde-950);
+  }
+
+  .opcao-icone {
+    transition:
+      background-color var(--medio) var(--curva),
+      color var(--medio) var(--curva);
+  }
+
+  @keyframes estalar {
+    0% {
+      transform: scale(0.6);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* campo de texto só aparece quando escolhe "Outro" */
+  .outro {
+    display: none;
+  }
+
+  .formulario:has(input[value='Outro']:checked) .outro {
+    display: grid;
+    animation: subir var(--medio) var(--curva) both;
+  }
+</style>

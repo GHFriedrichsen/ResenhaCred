@@ -1,0 +1,115 @@
+---
+import Logo from './Logo.astro';
+
+const integrantes = [
+  { nome: 'Gabriel Ferreira de Almeida', numero: '09' },
+  { nome: 'Luiz Pablo', numero: '22' },
+  { nome: 'Marco Antônio', numero: '27' },
+  { nome: 'Maria Luiza', numero: '29' },
+  { nome: 'Rafael Friedrichsen', numero: '31' },
+];
+---
+
+<footer class="rodape">
+  <div class="container grade">
+    <div class="marca">
+      <Logo transicao={false} />
+      <p class="slogan">Juntos pelo seu crescimento</p>
+      <p>Crédito, apoio e parceria para o produtor rural.</p>
+    </div>
+
+    <div>
+      <h2>Integrantes do grupo</h2>
+      <ul class="integrantes">
+        {
+          integrantes.map((i) => (
+            <li>
+              <span class="numero">{i.numero}</span>
+              {i.nome}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container base">
+    <p>
+      ResenhaCred é uma empresa fictícia, criada para um trabalho escolar. Os dados digitados no site não são enviados
+      nem salvos.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--verde-950);
+    color: var(--claro-suave);
+    padding: 64px 0 24px;
+  }
+
+  .grade {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+  }
+
+  .marca p {
+    margin: 0;
+    max-width: 34ch;
+  }
+
+  .slogan {
+    margin-top: 24px !important;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--claro);
+  }
+
+  h2 {
+    margin-bottom: 16px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--claro);
+  }
+
+  .integrantes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .integrantes li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .numero {
+    width: 20px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--claro-mudo);
+  }
+
+  .base {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--linha-clara);
+    font-size: 0.875rem;
+    color: var(--claro-mudo);
+  }
+
+  .base p {
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .grade {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

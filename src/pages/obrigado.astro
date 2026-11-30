@@ -1,0 +1,144 @@
+---
+import Fluxo from '../layouts/Fluxo.astro';
+import Vaca from '../components/Vaca.astro';
+import Icone from '../components/Icone.astro';
+
+const gotas = Array.from({ length: 14 }, (_, i) => i);
+---
+
+<Fluxo title="Obrigado" passo={3}>
+  <div class="final">
+    <div class="gotas" aria-hidden="true">
+      {gotas.map((i) => <span style={`--i:${i}`}></span>)}
+    </div>
+
+    <div class="selo">
+      <Vaca size={80} viva />
+      <span class="ok"><Icone nome="check" size={16} /></span>
+    </div>
+
+    <h1 class="painel-titulo">Pedido recebido<span data-nome></span></h1>
+
+    <p class="mensagem">
+      Agradecemos pela confiança. Vamos selecionar um profissional especializado para solucionar a sua necessidade e
+      entraremos em contato pelo seu número de telefone.
+    </p>
+
+    <p class="resumo" data-objetivo-bloco hidden>
+      Seu objetivo: <strong data-objetivo></strong>
+    </p>
+
+    <a href="/inicio" class="btn btn-escuro">Voltar ao início</a>
+  </div>
+</Fluxo>
+
+<style>
+  .final {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .selo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    background: var(--elevado);
+    animation: estalar 800ms var(--mola) 200ms both;
+  }
+
+  .ok {
+    animation: estalar 500ms var(--mola) 800ms both;
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--verde-700);
+    color: #fff;
+    border: 3px solid var(--cartao);
+  }
+
+  @keyframes estalar {
+    from {
+      opacity: 0;
+      transform: scale(0.4) rotate(-20deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* gotinhas de leite e de pasto caindo uma vez */
+  .gotas {
+    position: absolute;
+    inset: -40px -40px auto;
+    height: 220px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .gotas span {
+    position: absolute;
+    top: -20px;
+    left: calc(4% + var(--i) * 7%);
+    width: 8px;
+    height: 12px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--lima);
+    opacity: 0;
+    animation: cair 2.2s ease-in calc(400ms + var(--i) * 90ms) both;
+  }
+
+  .gotas span:nth-child(3n) {
+    background: var(--rosa);
+  }
+
+  .gotas span:nth-child(3n + 1) {
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--linha-forte);
+  }
+
+  @keyframes cair {
+    0% {
+      opacity: 0;
+      transform: translateY(0) rotate(0);
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(240px) rotate(160deg);
+    }
+  }
+
+  .mensagem {
+    max-width: 44ch;
+    font-size: 1.0625rem;
+    color: var(--texto-suave);
+    margin-bottom: 24px;
+  }
+
+  .resumo {
+    margin-bottom: 24px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--elevado);
+    color: var(--texto-suave);
+  }
+
+  .resumo strong {
+    font-weight: 500;
+    color: var(--texto);
+  }
+</style>

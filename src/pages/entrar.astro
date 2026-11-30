@@ -1,0 +1,38 @@
+---
+import Fluxo from '../layouts/Fluxo.astro';
+import Icone from '../components/Icone.astro';
+---
+
+<Fluxo title="Entrar" passo={1}>
+  <h1 class="painel-titulo">Entrar</h1>
+  <p class="painel-sub">Use o login e a senha do seu cadastro</p>
+
+  <form class="formulario" data-proximo="/objetivo">
+    <div class="campo inteiro">
+      <label for="login">Login</label>
+      <input id="login" name="login" type="text" autocomplete="username" placeholder="Seu login" required />
+    </div>
+
+    <div class="campo inteiro">
+      <label for="senha">Senha</label>
+      <div class="com-botao">
+        <input
+          id="senha"
+          name="senha"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Sua senha"
+          required
+        />
+        <button type="button" data-ver-senha="senha" aria-pressed="false">Mostrar</button>
+      </div>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn btn-escuro">
+        Entrar <Icone nome="seta" size={18} class="seta" />
+      </button>
+      <p class="troca">Ainda não tem cadastro? <a href="/cadastro">Fazer cadastro</a></p>
+    </div>
+  </form>
+</Fluxo>

@@ -1,0 +1,824 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import Vaca from '../components/Vaca.astro';
+import Icone from '../components/Icone.astro';
+
+const diferenciais = [
+  {
+    icone: 'moeda' as const,
+    titulo: 'Crédito rural',
+    texto: 'Recursos para custeio, investimento e melhoria da produção leiteira, do jeito que a sua propriedade precisa.',
+  },
+  {
+    icone: 'trator' as const,
+    titulo: 'Condições especiais',
+    texto: 'Taxas e prazos pensados para o ritmo do campo, com parcelas que cabem na realidade do produtor.',
+  },
+  {
+    icone: 'pessoas' as const,
+    titulo: 'Atendimento personalizado',
+    texto: 'Um profissional especializado acompanha cada cooperado, entendendo as necessidades de perto.',
+  },
+];
+
+const passos = [
+  { titulo: 'Faça seu cadastro', texto: 'Ou entre com seu login, se já for cooperado.' },
+  { titulo: 'Conte seu objetivo', texto: 'Financiamento, crédito ou outra necessidade.' },
+  { titulo: 'Um especialista analisa', texto: 'Selecionamos o profissional certo para o seu caso.' },
+  { titulo: 'Falamos com você', texto: 'Entramos em contato pelo seu número de telefone.' },
+];
+---
+
+<Base>
+  <Cabecalho />
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container hero-grade">
+        <div class="hero-texto">
+          <h1 class="entra" style="--delay:0ms">
+            Crédito rural para quem vive do <span class="marcado">leite<svg
+                class="curva"
+                viewBox="0 0 200 24"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                ><path
+                  d="M4 16 C 50 4, 120 4, 196 12"
+                  pathLength="1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"></path></svg
+              ></span>
+          </h1>
+          <p class="entra" style="--delay:80ms">
+            Custeio, financiamento de máquinas e um especialista que acompanha a sua propriedade. Uma cooperativa de
+            Umuarama/PR feita para o produtor de leite.
+          </p>
+
+          <div class="acoes-hero entra" style="--delay:160ms">
+            <a href="/cadastro" class="btn btn-primario">
+              Fazer cadastro <Icone nome="seta" size={18} class="seta" />
+            </a>
+            <a href="/entrar" class="btn btn-contorno">Já tenho cadastro</a>
+          </div>
+        </div>
+
+        <!-- a vaquinha no círculo, com o anel e os chips dos diferenciais -->
+        <div class="hero-arte" aria-hidden="true">
+          <div class="anel"></div>
+          <div class="circulo">
+            <Vaca size={260} viva />
+          </div>
+          <div class="chip chip-1"><Icone nome="moeda" size={18} /> Crédito rural</div>
+          <div class="chip chip-2"><Icone nome="trator" size={18} /> Condições especiais</div>
+          <div class="chip chip-3"><Icone nome="pessoas" size={18} /> Atendimento personalizado</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section id="sobre" class="sobre">
+      <div class="container sobre-grade">
+        <div class="revelar">
+          <span class="etiqueta">Sobre nós</span>
+          <h2 class="titulo-secao">Mais do que crédito, parceria</h2>
+          <p>
+            Nossa cooperativa de crédito rural tem como objetivo apoiar o produtor rural, oferecendo soluções
+            financeiras que ajudam a realizar sonhos, investir na propriedade e fortalecer o agronegócio.
+          </p>
+          <p>
+            Nosso papel vai muito além de oferecer crédito: buscamos construir parcerias, entender as necessidades
+            de cada cooperado e contribuir para o seu crescimento.
+          </p>
+        </div>
+
+        <figure class="citacao revelar" style="--delay:120ms">
+          <blockquote>
+            Acreditamos que, quando o produtor cresce, <strong>toda a comunidade se desenvolve.</strong>
+          </blockquote>
+          <figcaption>ResenhaCred</figcaption>
+        </figure>
+      </div>
+
+      <dl class="container numeros">
+        <div class="revelar" style="--delay:0ms">
+          <dt>Produtores cooperados</dt>
+          <dd data-contar="1200" data-prefixo="+">+1.200</dd>
+        </div>
+        <div class="revelar" style="--delay:100ms">
+          <dt>De história no campo</dt>
+          <dd data-contar="15" data-sufixo=" anos">15 anos</dd>
+        </div>
+        <div class="revelar" style="--delay:200ms">
+          <dt>Foco no setor leiteiro</dt>
+          <dd data-contar="100" data-sufixo="%">100%</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ========== DIFERENCIAIS ========== -->
+    <section id="diferenciais" class="diferenciais">
+      <div class="container diferenciais-grade">
+        <div class="cabeca-secao revelar">
+          <span class="etiqueta">Diferenciais</span>
+          <h2 class="titulo-secao">Feita para quem vive do leite</h2>
+        </div>
+
+        <ul class="lista">
+          {
+            diferenciais.map((d, i) => (
+              <li class="revelar" style={`--delay:${i * 100}ms`}>
+                <span class="lista-icone">
+                  <Icone nome={d.icone} />
+                </span>
+                <div>
+                  <h3>{d.titulo}</h3>
+                  <p>{d.texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== COMO FUNCIONA ========== -->
+    <section id="como-funciona" class="como">
+      <div class="container">
+        <div class="cabeca-secao revelar">
+          <span class="etiqueta">Como funciona</span>
+          <h2 class="titulo-secao">Do cadastro à ligação do especialista</h2>
+        </div>
+
+        <ol class="linha-passos">
+          {
+            passos.map((p, i) => (
+              <li class="revelar" style={`--delay:${i * 120}ms`}>
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== CHAMADA ========== -->
+    <section class="chamada">
+      <div class="container">
+        <div class="chamada-caixa revelar">
+          <h2>Mais do que uma cooperativa, parceiros de quem faz o agro acontecer</h2>
+          <div class="chamada-botoes">
+            <a href="/cadastro" class="btn btn-primario">Quero fazer parte <Icone nome="seta" size={18} class="seta" /></a>
+            <a href="/entrar" class="btn btn-contorno">Já sou cooperado</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTATO ========== -->
+    <section id="contato" class="contato">
+      <div class="container contato-grade">
+        <div class="revelar">
+          <span class="etiqueta">Contato</span>
+          <h2 class="titulo-secao">Vem tomar um café com a gente</h2>
+
+          <ul class="contatos">
+            <li>
+              <span class="contato-icone"><Icone nome="zap" /></span>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>(44) 9 8765-4321</span>
+              </div>
+            </li>
+            <li>
+              <span class="contato-icone"><Icone nome="local" /></span>
+              <div>
+                <strong>Avenida Paraná, 9889</strong>
+                <span>Bairro Centro, Umuarama/PR</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="cartao-visita revelar" style="--delay:120ms">
+          <img
+            src="/img/cartao-resenhacred.webp"
+            alt="Cartão de visita da ResenhaCred com a vaquinha, o slogan e os contatos"
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <Rodape />
+</Base>
+
+<style>
+  /* ---------- HERO ---------- */
+  .hero {
+    color: var(--claro);
+    background: linear-gradient(180deg, var(--verde-900), var(--verde-950));
+    overflow: hidden;
+  }
+
+  .hero-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+    min-height: min(100svh, 880px);
+    padding: 120px 0 80px;
+  }
+
+  .hero h1 {
+    margin-bottom: 24px;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+
+  /* assinatura: a curva de pasto do cartão de visita, que se desenha ao carregar */
+  .marcado {
+    position: relative;
+    display: inline-block;
+  }
+
+  .curva {
+    position: absolute;
+    left: -2%;
+    bottom: -0.16em;
+    width: 104%;
+    height: 0.24em;
+    color: var(--lima);
+  }
+
+  .curva path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: desenhar 900ms var(--curva) 500ms forwards;
+  }
+
+  .hero-texto > p {
+    max-width: 36rem;
+    margin-bottom: 40px;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--claro-suave);
+  }
+
+  .acoes-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- A vaquinha ---------- */
+  .hero-arte {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+  }
+
+  .anel {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(149, 208, 95, 0.5);
+    animation:
+      aparecer 800ms var(--curva) 200ms both,
+      girar 60s linear infinite;
+  }
+
+  .circulo {
+    display: grid;
+    place-items: center;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #eef6e4);
+    box-shadow:
+      0 0 0 10px var(--lima),
+      0 32px 64px rgba(0, 0, 0, 0.35);
+    animation:
+      surgir 900ms var(--mola) 150ms both,
+      balancar 7s ease-in-out 1.2s infinite;
+  }
+
+  .circulo :global(.vaca) {
+    width: 66%;
+    height: auto;
+  }
+
+  .chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 20px;
+    background: var(--cartao);
+    color: var(--texto);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    animation:
+      chip-entra 600ms var(--mola) both,
+      flutuar 6s ease-in-out infinite;
+  }
+
+  .chip :global(.icone) {
+    color: var(--verde-700);
+  }
+
+  .chip-1 {
+    top: 6%;
+    left: -6%;
+    animation-delay: 700ms, 1.4s;
+  }
+
+  .chip-2 {
+    top: 48%;
+    right: -6%;
+    animation-delay: 850ms, 2.4s;
+  }
+
+  .chip-3 {
+    bottom: 4%;
+    left: 0;
+    animation-delay: 1s, 3.2s;
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-12deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes girar {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes balancar {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0);
+    }
+    50% {
+      transform: translateY(-8px) rotate(-1.5deg);
+    }
+  }
+
+  @keyframes chip-entra {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- SOBRE ---------- */
+  .sobre {
+    padding: 112px 0 96px;
+  }
+
+  .sobre-grade {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .sobre p {
+    max-width: 40rem;
+    color: var(--texto-suave);
+    font-size: 1.0625rem;
+  }
+
+  .citacao {
+    margin: 0;
+    padding: 32px;
+    border-radius: var(--raio-cartao);
+    background: var(--verde-900);
+    color: var(--claro);
+  }
+
+  .citacao blockquote {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .citacao strong {
+    font-weight: 500;
+    color: var(--lima);
+  }
+
+  .citacao figcaption {
+    margin-top: 20px;
+    font-size: 0.9375rem;
+    color: var(--claro-mudo);
+  }
+
+  .numeros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 80px;
+    margin-bottom: 0;
+    border-top: 1px solid var(--linha);
+  }
+
+  .numeros div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding: 24px 24px 0;
+    border-left: 1px solid var(--linha);
+  }
+
+  .numeros div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .numeros dd {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto);
+  }
+
+  .numeros dt {
+    color: var(--texto-suave);
+  }
+
+  /* ---------- DIFERENCIAIS ---------- */
+  .diferenciais {
+    padding: 96px 0;
+    background: var(--cartao);
+    border-block: 1px solid var(--linha);
+  }
+
+  .diferenciais-grade {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lista li {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--linha);
+  }
+
+  .lista li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .lista-icone {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: var(--raio-controle);
+    background: var(--elevado);
+    color: var(--verde-700);
+    transition:
+      background-color var(--medio) var(--curva),
+      color var(--medio) var(--curva),
+      transform var(--entrada) var(--mola);
+  }
+
+  .lista li:hover .lista-icone {
+    background: var(--lima);
+    color: var(--verde-950);
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .lista h3 {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .lista p {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--texto-suave);
+  }
+
+  /* ---------- COMO FUNCIONA ---------- */
+  .como {
+    padding: 112px 0 96px;
+  }
+
+  .como .cabeca-secao {
+    margin-bottom: 48px;
+  }
+
+  .linha-passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .linha-passos li {
+    position: relative;
+    padding-top: 20px;
+    border-top: 1px solid var(--linha-forte);
+  }
+
+  /* a linha de cada passo se preenche em sequência */
+  .linha-passos li::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--verde-700);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--curva) calc(var(--delay, 0ms) + 250ms);
+  }
+
+  .linha-passos li:global(.visivel)::before,
+  :global(html:not(.js)) .linha-passos li::before {
+    transform: scaleX(1);
+  }
+
+  .num {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto-mudo);
+  }
+
+  .linha-passos h3 {
+    margin-bottom: 8px;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .linha-passos p {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+
+  /* ---------- CHAMADA ---------- */
+  .chamada {
+    padding: 0 0 96px;
+  }
+
+  .chamada-caixa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 48px;
+    border-radius: var(--raio-painel);
+    color: var(--claro);
+    background: var(--verde-900);
+  }
+
+  .chamada h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  .chamada-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ---------- CONTATO ---------- */
+  .contato {
+    padding: 0 0 112px;
+  }
+
+  .contato-grade {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .contatos {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0 20px;
+    border-radius: var(--raio-cartao);
+    background: var(--cartao);
+    border: 1px solid var(--linha);
+  }
+
+  .contatos li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .contatos li + li {
+    border-top: 1px solid var(--linha);
+  }
+
+  .contatos div {
+    display: grid;
+    line-height: 1.4;
+  }
+
+  .contatos strong {
+    font-weight: 500;
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .contatos span {
+    color: var(--texto-suave);
+  }
+
+  .contato-icone {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: var(--raio-controle);
+    background: var(--elevado);
+    color: var(--verde-700) !important;
+  }
+
+  .cartao-visita {
+    margin: 0;
+    border-radius: var(--raio-cartao);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(21, 37, 26, 0.1);
+  }
+
+  .cartao-visita img {
+    width: 100%;
+    height: auto;
+    transition: transform 600ms var(--curva);
+  }
+
+  .cartao-visita:hover img {
+    transform: scale(1.03);
+  }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width: 960px) {
+    .hero-grade,
+    .sobre-grade,
+    .contato-grade,
+    .diferenciais-grade {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .hero-grade {
+      min-height: 0;
+      padding: 112px 0 64px;
+    }
+
+    .hero-arte {
+      max-width: 340px;
+    }
+
+    .linha-passos {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 40px;
+    }
+
+    .chamada-caixa {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-grade {
+      padding-top: 104px;
+    }
+
+    .acoes-hero .btn {
+      flex: 1 1 100%;
+    }
+
+    .chip {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 0.8125rem;
+    }
+
+    .chip-1 {
+      left: -2%;
+    }
+
+    .chip-2 {
+      right: -2%;
+    }
+
+    .sobre,
+    .como {
+      padding: 72px 0 64px;
+    }
+
+    .diferenciais {
+      padding: 64px 0;
+    }
+
+    .numeros {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+
+    .numeros div,
+    .numeros div:first-child {
+      padding: 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .numeros dd {
+      font-size: 2rem;
+    }
+
+    .linha-passos {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+
+    .chamada-caixa {
+      padding: 32px 24px;
+    }
+
+    .contato {
+      padding-bottom: 72px;
+    }
+  }
+</style>

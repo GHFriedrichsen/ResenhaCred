@@ -1,0 +1,97 @@
+---
+import Vaca from './Vaca.astro';
+
+interface Props {
+  tom?: 'claro' | 'escuro';
+  href?: string;
+  /** Só o logo do topo participa da animação entre páginas. */
+  transicao?: boolean;
+}
+
+const { tom = 'claro', href = '/inicio', transicao = true } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['logo', tom]}
+  transition:name={transicao ? 'logo' : undefined}
+  aria-label="ResenhaCred, página inicial"
+>
+  <span class="selo"><Vaca size={32} /></span>
+  <span class="texto">
+    <span class="nome">Resenha<span class="cred">Cred</span></span>
+    <span class="sub">Cooperativa de crédito rural</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .selo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+    transition: transform var(--entrada) var(--mola);
+  }
+
+  .logo:hover .selo {
+    transform: rotate(-12deg) scale(1.06);
+  }
+
+  .texto {
+    display: grid;
+    gap: 2px;
+  }
+
+  /* wordmark do cartão de visita: Poppins itálico */
+  .nome {
+    font-family: var(--fonte-marca);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .cred {
+    color: var(--lima);
+  }
+
+  .sub {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--claro-mudo);
+  }
+
+  .claro {
+    color: var(--claro);
+  }
+
+  .escuro {
+    color: var(--verde-900);
+  }
+
+  .escuro .cred {
+    color: var(--verde-700);
+  }
+
+  .escuro .sub {
+    color: var(--texto-mudo);
+  }
+
+  @media (max-width: 420px) {
+    .sub {
+      display: none;
+    }
+  }
+</style>
